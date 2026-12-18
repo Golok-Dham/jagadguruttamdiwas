@@ -1237,6 +1237,37 @@ body.jgd-body.jgd-lang-hi,
   color: var(--jgd-saffron-hover);
 }
 
+.jgd-yt-live-bar {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--jgd-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jgd-yt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--jgd-canvas);
+  border: 1px solid var(--jgd-border);
+  font-size: 0.85rem;
+  color: var(--jgd-ink);
+  transition: border-color 0.2s ease, transform 0.18s ease;
+}
+
+.jgd-yt-pill:hover {
+  border-color: var(--jgd-saffron);
+  transform: translateY(-1px);
+}
+
+.jgd-yt-pill strong {
+  color: var(--jgd-saffron-hover);
+}
+
 /* ==========================================================================
    Devotional Footer
    ========================================================================== */

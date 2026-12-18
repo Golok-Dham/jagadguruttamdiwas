@@ -170,10 +170,10 @@ function renderEventSchema(lang) {
             },
             {
               "@type": "Question",
-              name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's discourses on TV?",
+              name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's discourses on TV and YouTube?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Daily divine discourses air on News India 18 (5:30–6:00 AM), News 24 (Mon–Fri, 5:55–6:20 AM), Bharat Samachar (6:50–7:20 AM), Sadhna TV (8:10–8:35 AM), and Sanskar TV (Mon–Sat, 8:30–9:00 PM IST)."
+                text: "Daily divine discourses air on News 18 India (Daily 5:30–5:55 AM), News 24 (Daily 6:00–6:25 AM), Bharat Samachar (Daily 6:50–7:15 AM), Sadhna TV (Daily 8:15–8:40 AM), Sanskar TV (Mon–Sat 8:30–8:55 PM IST), and YouTube Live at @JagadguruKripaluJiMaharaj daily at 7:30 AM & 8:00 PM IST."
               }
             }
           ]
