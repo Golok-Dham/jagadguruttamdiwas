@@ -108,19 +108,22 @@ body.jgd-body.jgd-lang-hi,
   gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jgd-saffron);
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: var(--jgd-surface);
   border: 1px solid var(--jgd-gold-soft);
 }
 
 .jgd-lang-hi .jgd-eyebrow {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: none;
   font-size: 0.88rem;
+  line-height: 1.45;
+  padding: 7px 16px;
 }
 
 .jgd-section-header {
@@ -135,14 +138,15 @@ body.jgd-body.jgd-lang-hi,
   font-weight: 600;
   line-height: 1.18;
   color: var(--jgd-ink);
-  margin: 16px 0 14px;
+  margin: 20px 0 16px;
   letter-spacing: -0.01em;
 }
 
 .jgd-lang-hi .jgd-section-title {
   font-family: var(--jgd-font-hi-serif);
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  line-height: 1.32;
+  line-height: 1.34;
+  margin: 24px 0 18px;
 }
 
 .jgd-section-lead {
@@ -155,7 +159,7 @@ body.jgd-body.jgd-lang-hi,
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 18px auto 0;
+  margin: 24px auto 0;
 }
 
 .jgd-ornament img {
@@ -371,7 +375,7 @@ body.jgd-body.jgd-lang-hi,
    Hero Section — Editorial 70th Anniversary
    ========================================================================== */
 .jgd-hero {
-  padding: 64px 0 84px;
+  padding: 72px 0 88px;
   background:
     radial-gradient(circle at 82% 24%, rgba(201, 164, 97, 0.14), transparent 46%),
     radial-gradient(circle at 12% 78%, rgba(200, 109, 45, 0.06), transparent 42%),
@@ -393,14 +397,15 @@ body.jgd-body.jgd-lang-hi,
   line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--jgd-ink);
-  margin: 20px 0 18px;
+  margin: 20px 0 16px;
 }
 
 .jgd-lang-hi .jgd-hero__title {
   font-family: var(--jgd-font-hi-serif);
   font-size: clamp(2.4rem, 4.5vw, 3.65rem);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.26;
+  margin: 24px 0 18px;
 }
 
 .jgd-hero__subtitle {
@@ -513,7 +518,7 @@ body.jgd-body.jgd-lang-hi,
   grid-template-columns: 1.08fr 0.92fr;
   gap: 28px;
   align-items: stretch;
-  margin: 0 auto 44px;
+  margin: 0 auto 40px;
 }
 
 .jgd-rathyatra-art {
@@ -632,7 +637,7 @@ body.jgd-body.jgd-lang-hi,
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin: 0 auto 36px;
+  margin: 0 auto 32px;
 }
 
 .jgd-pill {
@@ -834,7 +839,7 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-rathyatra-note {
-  margin-top: 32px;
+  margin-top: 28px;
   text-align: center;
   font-size: 0.9rem;
   color: var(--jgd-muted);
@@ -845,7 +850,7 @@ body.jgd-body.jgd-lang-hi,
 
 /* Official WhatsApp Channel Banner */
 .jgd-channel-card {
-  margin-top: 36px;
+  margin-top: 40px;
   background: var(--jgd-surface);
   border: 1px solid var(--jgd-gold-soft);
   border-radius: var(--jgd-radius-lg);
@@ -1035,7 +1040,7 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-legacy-row {
-  margin-top: 64px;
+  margin-top: 56px;
   padding-top: 56px;
   border-top: 1px solid var(--jgd-border);
   display: flex;
@@ -1077,7 +1082,7 @@ body.jgd-body.jgd-lang-hi,
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 
 .jgd-video-card {
@@ -1223,13 +1228,14 @@ body.jgd-body.jgd-lang-hi,
   font-weight: 600;
   line-height: 1.25;
   color: var(--jgd-ink);
-  margin: 14px 0 12px;
+  margin: 20px 0 14px;
 }
 
 .jgd-lang-hi .jgd-tv-card__heading {
   font-family: var(--jgd-font-hi-serif);
   font-size: clamp(1.4rem, 2.2vw, 1.8rem);
   line-height: 1.45;
+  margin: 24px 0 16px;
 }
 
 .jgd-tv-list {
@@ -1435,17 +1441,41 @@ body.jgd-body.jgd-lang-hi,
   }
 
   .jgd-section {
-    padding: 56px 0;
+    padding: 64px 0;
   }
 
   .jgd-hero {
-    padding: 36px 0 56px;
+    padding: 44px 0 64px;
+  }
+
+  .jgd-section-header {
+    margin: 0 auto 36px;
+  }
+
+  .jgd-rathyatra-showcase {
+    margin-bottom: 32px;
+  }
+
+  .jgd-videos-grid {
+    margin-bottom: 36px;
+  }
+
+  .jgd-legacy-row {
+    margin-top: 44px;
+    padding-top: 44px;
+    gap: 28px;
   }
 
   .jgd-eyebrow {
     font-size: 0.72rem;
     letter-spacing: 0.1em;
-    padding: 6px 12px;
+    padding: 6px 14px;
+  }
+
+  .jgd-lang-hi .jgd-eyebrow {
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    padding: 7px 14px;
   }
 
   .jgd-2027 .jgd-brand__text {
