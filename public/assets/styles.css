@@ -1018,10 +1018,20 @@ body.jgd-body.jgd-lang-hi,
   margin-top: 64px;
   padding-top: 56px;
   border-top: 1px solid var(--jgd-border);
-  display: grid;
-  grid-template-columns: 1.22fr 0.88fr;
-  gap: 44px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 36px;
+}
+
+.jgd-legacy-row > figure {
+  width: 100%;
+  max-width: 920px;
+}
+
+.jgd-legacy-row > div {
+  max-width: 780px;
+  text-align: center;
 }
 
 .jgd-legacy-quote {
