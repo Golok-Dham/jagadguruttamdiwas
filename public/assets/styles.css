@@ -28,8 +28,8 @@
   --jgd-radius-lg: 20px;
   --jgd-font-serif: 'Cormorant Garamond', Georgia, serif;
   --jgd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --jgd-font-hi-serif: 'Tiro Devanagari Hindi', Georgia, serif;
-  --jgd-font-hi-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --jgd-font-hi-serif: 'Noto Serif Devanagari', Georgia, serif;
+  --jgd-font-hi-sans: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -258,8 +258,8 @@ body.jgd-body.jgd-lang-hi,
 
 .jgd-2027.jgd-lang-hi .jgd-brand__text {
   font-family: var(--jgd-font-hi-serif);
-  font-size: 1.55rem;
-  font-weight: 400;
+  font-size: 1.48rem;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
@@ -398,18 +398,9 @@ body.jgd-body.jgd-lang-hi,
 
 .jgd-lang-hi .jgd-hero__title {
   font-family: var(--jgd-font-hi-serif);
-  font-size: clamp(2.55rem, 4.8vw, 3.85rem);
-  font-weight: 400;
+  font-size: clamp(2.4rem, 4.5vw, 3.65rem);
+  font-weight: 700;
   line-height: 1.24;
-}
-
-.jgd-lang-hi .jgd-section-title,
-.jgd-lang-hi .jgd-city-card__name,
-.jgd-lang-hi .jgd-video-title,
-.jgd-lang-hi .jgd-tv-card__heading,
-.jgd-lang-hi .jgd-channel-card__title,
-.jgd-lang-hi .jgd-footer__title {
-  font-weight: 400;
 }
 
 .jgd-hero__subtitle {
@@ -1330,12 +1321,12 @@ body.jgd-body.jgd-lang-hi,
   }
 
   .jgd-2027 .jgd-brand__text {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     letter-spacing: 0.055em;
   }
 
   .jgd-2027.jgd-lang-hi .jgd-brand__text {
-    font-size: 1.38rem;
+    font-size: 1.3rem;
     letter-spacing: 0.01em;
   }
 
