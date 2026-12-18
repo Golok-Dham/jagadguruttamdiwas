@@ -145,7 +145,7 @@ body.jgd-body.jgd-lang-hi,
 .jgd-lang-hi .jgd-section-title {
   font-family: var(--jgd-font-hi-serif);
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  line-height: 1.34;
+  line-height: 1.42;
   margin: 24px 0 18px;
 }
 
@@ -787,7 +787,11 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-city-card__actions .jgd-btn--primary {
-  flex: 1 1 190px;
+  flex: 1 1 100%;
+}
+
+.jgd-city-card__actions .jgd-btn--outline {
+  flex: 1 1 auto;
 }
 
 .jgd-city-card__footer {
@@ -839,13 +843,11 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-rathyatra-note {
-  margin-top: 28px;
+  margin: 28px auto 0;
   text-align: center;
   font-size: 0.9rem;
   color: var(--jgd-muted);
   max-width: 740px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* Official WhatsApp Channel Banner */
@@ -1027,7 +1029,7 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-lineage-strip {
-  margin-top: 22px;
+  margin: 22px 0 0;
   padding-top: 18px;
   border-top: 1px solid var(--jgd-border);
   font-size: 0.88rem;
@@ -1040,13 +1042,13 @@ body.jgd-body.jgd-lang-hi,
 }
 
 .jgd-legacy-row {
-  margin-top: 56px;
-  padding-top: 56px;
+  margin-top: 44px;
+  padding-top: 44px;
   border-top: 1px solid var(--jgd-border);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 36px;
+  gap: 32px;
 }
 
 .jgd-legacy-row > figure {
@@ -1461,9 +1463,9 @@ body.jgd-body.jgd-lang-hi,
   }
 
   .jgd-legacy-row {
-    margin-top: 44px;
-    padding-top: 44px;
-    gap: 28px;
+    margin-top: 32px;
+    padding-top: 32px;
+    gap: 24px;
   }
 
   .jgd-eyebrow {
@@ -1591,6 +1593,11 @@ body.jgd-body.jgd-lang-hi,
     gap: 18px;
   }
 
+  .jgd-channel-card__content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .jgd-channel-card__cta {
     width: 100%;
     min-height: 46px;
@@ -1623,5 +1630,11 @@ body.jgd-body.jgd-lang-hi,
     display: inline-flex;
     align-items: center;
     min-height: 40px;
+  }
+
+  .jgd-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
