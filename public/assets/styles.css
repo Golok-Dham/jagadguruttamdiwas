@@ -984,6 +984,34 @@ body.jgd-body.jgd-lang-hi,
   margin: 0 auto;
 }
 
+.jgd-singhasan-frame {
+  background: radial-gradient(circle at 50% 42%, #FFFDF9 0%, #F7EFE2 58%, #EDE1CE 100%);
+  padding: 28px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jgd-singhasan-frame img {
+  max-height: 440px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(44, 34, 30, 0.14));
+}
+
+.jgd-lineage-strip {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--jgd-border);
+  font-size: 0.88rem;
+  color: var(--jgd-muted);
+}
+
+.jgd-lineage-strip strong {
+  color: var(--jgd-saffron-hover);
+  font-weight: 600;
+}
+
 .jgd-legacy-row {
   margin-top: 64px;
   padding-top: 56px;
