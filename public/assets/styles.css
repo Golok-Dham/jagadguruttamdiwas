@@ -1504,6 +1504,13 @@ body.jgd-body.jgd-lang-hi,
 
   .jgd-tv-card {
     padding: 24px 20px;
+    gap: 22px;
+  }
+
+  .jgd-tv-portrait {
+    max-width: 200px;
+    margin: 0 auto;
+    padding: 8px;
   }
 
   .jgd-channel-card {
