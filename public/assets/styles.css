@@ -797,6 +797,26 @@ body.jgd-body.jgd-lang-hi,
   color: var(--jgd-muted);
 }
 
+.jgd-cal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--jgd-ink-soft);
+  transition: color 0.2s ease;
+}
+
+.jgd-cal-link:hover {
+  color: var(--jgd-saffron);
+}
+
+.jgd-cal-link svg {
+  color: var(--jgd-saffron);
+  flex-shrink: 0;
+}
+
 .jgd-share-link {
   display: inline-flex;
   align-items: center;
@@ -1251,6 +1271,27 @@ body.jgd-body.jgd-lang-hi,
   text-align: right;
   font-weight: 500;
   color: var(--jgd-saffron-hover);
+}
+
+.jgd-tv-sub {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--jgd-canvas);
+  border: 1px solid var(--jgd-gold-soft);
+}
+
+.jgd-tv-sub__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--jgd-saffron-hover);
+  margin-bottom: 6px;
+}
+
+.jgd-tv-sub .jgd-tv-row {
+  padding: 4px 0 0;
+  border-bottom: 0;
 }
 
 .jgd-yt-live-bar {

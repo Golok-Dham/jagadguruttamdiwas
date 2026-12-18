@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Coordinator Promo Kit Studio — Jagadguruttam Diwas 2027</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FAF7F2; --surface: #FFFDF9; --mist: #F2EAE0;
+      --ink: #2C221E; --muted: #6B5D54; --saffron: #C86D2D; --saffron-dark: #A8551E;
+      --gold: #C9A461; --border: #E5D9C8; --maroon: #6E2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; line-height: 1.6; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; position: sticky; top: 0; z-index: 20; }
+    .topbar h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, button { font-family: inherit; font-size: 0.9rem; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--saffron); color: #FFFDF9; border-color: var(--saffron); }
+    .btn-primary:hover { background: var(--saffron-dark); }
+    .wrap { max-width: 1180px; margin: 32px auto; padding: 0 20px 64px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
+
+    /* Print / WhatsApp Poster Canvas */
+    .poster {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF5EC 58%, #F6E9D4 100%);
+      border: 2px solid var(--gold); border-radius: 18px; padding: 28px;
+      box-shadow: 0 18px 46px rgba(44,34,30,0.12); position: relative; overflow: hidden;
+    }
+    .poster.lang-hi { font-family: 'Noto Sans Devanagari', sans-serif; }
+    .poster-inner { border: 1px solid rgba(201,164,97,0.45); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .poster-badge { align-self: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--saffron); background: #FFFDF9; border: 1px solid rgba(201,164,97,0.6); padding: 6px 16px; border-radius: 999px; }
+    .poster.lang-hi .poster-badge { letter-spacing: 0.02em; text-transform: none; font-size: 0.9rem; }
+    .poster-hero { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; align-items: center; }
+    .poster-portrait { text-align: center; }
+    .poster-portrait img { max-height: 270px; width: auto; margin: 0 auto; filter: drop-shadow(0 12px 20px rgba(44,34,30,0.14)); }
+    .poster-art { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .poster-art img { width: 100%; display: block; }
+    .poster-title { text-align: center; font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 2.2rem; font-weight: 700; line-height: 1.18; margin: 4px 0 0; color: var(--ink); }
+    .poster-sub { text-align: center; font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 1.3rem; font-weight: 700; color: var(--saffron-dark); margin: 0; }
+    .poster-verse { text-align: center; background: rgba(255,253,249,0.82); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 12px 16px; font-size: 0.92rem; color: var(--ink); }
+    .poster-footer { background: var(--maroon); color: #FFFDF9; border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+    .poster-meta { font-size: 0.93rem; line-height: 1.65; }
+    .poster-meta strong { color: #F7D9A4; }
+    .poster-qr { background: #FFFDF9; padding: 8px; border-radius: 10px; text-align: center; }
+    .poster-qr img { width: 96px; height: 96px; display: block; }
+    .poster-qr span { display: block; font-size: 0.68rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+    /* Copyable WhatsApp Messages Panel */
+    .kit-panel { display: flex; flex-direction: column; gap: 18px; }
+    .kit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .kit-card h2 { margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; }
+    .kit-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
+    .msg-box { width: 100%; min-height: 112px; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--canvas); color: var(--ink); font-family: inherit; font-size: 0.88rem; line-height: 1.6; resize: vertical; }
+    .kit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+    .copied { font-size: 0.82rem; font-weight: 600; color: var(--saffron-dark); }
+
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+    @media print {
+      .topbar, .kit-panel { display: none !important; }
+      body { background: #FFF; }
+      .wrap { display: block; margin: 0; padding: 0; max-width: none; }
+      .poster { box-shadow: none; border-radius: 0; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Jagadguruttam Diwas 2027 · Coordinator Promo Kit</h1>
+    <div class="controls">
+      <select id="citySelect" aria-label="Select City"></select>
+      <select id="langSelect" aria-label="Select Language">
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="en">English</option>
+      </select>
+      <button type="button" class="btn-primary" onclick="window.print()">Print / Save Poster PDF</button>
+      <a href="/" style="font-size:0.88rem;font-weight:600;color:var(--saffron);text-decoration:none;padding:0 6px;">← Back to Site</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Live Poster Preview -->
+    <section id="poster" class="poster lang-hi">
+      <div class="poster-inner">
+        <div id="pBadge" class="poster-badge"></div>
+        <div class="poster-hero">
+          <div class="poster-portrait">
+            <img src="/assets/maharajji-singhasan.png" alt="Jagadguruttam Shri Kripalu Ji Maharaj" />
+          </div>
+          <div class="poster-art">
+            <img src="/assets/rath-yatra-illustration.jpg" alt="Rath Yatra & Nagar Sankirtan" />
+          </div>
+        </div>
+        <h2 id="pTitle" class="poster-title"></h2>
+        <p id="pSub" class="poster-sub"></p>
+        <div id="pVerse" class="poster-verse"></div>
+        <div class="poster-footer">
+          <div id="pMeta" class="poster-meta"></div>
+          <div class="poster-qr">
+            <img id="pQr" alt="Scan for Rath Yatra Directions & WhatsApp" />
+            <span id="pQrLabel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Copy WhatsApp Campaign Messages & Links -->
+    <aside class="kit-panel">
+      <div class="kit-card">
+        <h2>Direct City Campaign Links (UTM Tagged)</h2>
+        <p>Use these exact links in Meta/YouTube geo-ads, printed QR flyers, and WhatsApp forwards so devotees land straight on their city card:</p>
+        <textarea id="utmLinks" class="msg-box" style="min-height:86px;" readonly></textarea>
+      </div>
+
+      <div class="kit-card">
+        <h2>1. WhatsApp Announcement (Weeks 1–2)</h2>
+        <textarea id="msg1" class="msg-box"></textarea>
+        <div class="kit-actions">
+          <button type="button" class="btn-primary" data-copy="msg1">Copy Message</button>
+          <a id="wa1" target="_blank" rel="noopener" style="font-size:0.85rem;font-weight:600;color:var(--saffron);">Open in WhatsApp →</a>
+          <span class="copied" id="msg1-status"></span>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h2>2. "Invite 5 Families" Push (Week 3)</h2>
+        <textarea id="msg2" class="msg-box"></textarea>
+        <div class="kit-actions">
+          <button type="button" class="btn-primary" data-copy="msg2">Copy Message</button>
+          <a id="wa2" target="_blank" rel="noopener" style="font-size:0.85rem;font-weight:600;color:var(--saffron);">Open in WhatsApp →</a>
+          <span class="copied" id="msg2-status"></span>
+        </div>
+      </div>
+
+      <div class="kit-card">
+        <h2>3. Eve-of-Event Final Reminder (13 Jan)</h2>
+        <textarea id="msg3" class="msg-box"></textarea>
+        <div class="kit-actions">
+          <button type="button" class="btn-primary" data-copy="msg3">Copy Message</button>
+          <a id="wa3" target="_blank" rel="noopener" style="font-size:0.85rem;font-weight:600;color:var(--saffron);">Open in WhatsApp →</a>
+          <span class="copied" id="msg3-status"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const CHANNEL_URL = "https://whatsapp.com/channel/0029Vb6qRftEwEk1so2iYz0S";
+    let cities = [];
+
+    async function init() {
+      const res = await fetch("/data/cities.json");
+      cities = await res.json();
+      const sel = document.getElementById("citySelect");
+      cities.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.slug;
+        opt.textContent = `${c.en.name} (${c.hi.name})`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", render);
+      document.getElementById("langSelect").addEventListener("change", render);
+      render();
+    }
+
+    function render() {
+      const slug = document.getElementById("citySelect").value;
+      const lang = document.getElementById("langSelect").value;
+      const city = cities.find((c) => c.slug === slug) || cities[0];
+      const c = city[lang];
+      const isHi = lang === "hi";
+      const baseUrl = isHi ? "https://jagadguruttamdiwas.com/" : "https://jagadguruttamdiwas.com/en/";
+      const cityLink = `${baseUrl}#rathyatra-${city.slug}`;
+      const qrTarget = `${baseUrl}?utm_source=print&utm_campaign=${city.slug}2027#rathyatra-${city.slug}`;
+
+      const poster = document.getElementById("poster");
+      poster.className = "poster " + (isHi ? "lang-hi" : "lang-en");
+
+      document.getElementById("pBadge").textContent = isHi
+        ? "✦ ७०वीं पावन वर्षगाँठ · १४ जनवरी २०२७"
+        : "✦ 70TH ANNIVERSARY · 14 JANUARY 2027";
+      document.getElementById("pTitle").textContent = isHi
+        ? "जगद्\u200Cगुरूत्तम दिवस"
+        : "Jagadguruttam Diwas";
+      document.getElementById("pSub").textContent = isHi
+        ? `${c.name} — रथ यात्रा एवं नगर संकीर्तन में सप्रेम आमंत्रण`
+        : `${c.name} — Rath Yatra & Nagar Sankirtan`;
+      document.getElementById("pVerse").innerHTML = isHi
+        ? "<strong>कलियुग केवल हरि गुन गाहा। गावत नर पावत भव थाहा॥</strong><br /><span style='color:#6B5D54;font-size:0.84rem;'>(रामचरित मानस)</span>"
+        : "<em>“Both Guru and God are standing before me — Glory to my Guru, who revealed God to me.”</em><br /><span style='color:#6B5D54;font-size:0.84rem;'>— Sant Kabir</span>";
+
+      const venueText = isHi ? c.venueShort : city.en.schemaLocation;
+      document.getElementById("pMeta").innerHTML = isHi
+        ? `<div><strong>दिनांक व समय:</strong> ${c.dateBadge}</div><div><strong>आरंभ स्थल:</strong> ${venueText}</div><div><strong>संपर्क:</strong> ${city.phoneDisplay}</div><div style="margin-top:4px;font-size:0.82rem;opacity:0.9;">jagadguruttamdiwas.com</div>`
+        : `<div><strong>Date &amp; Time:</strong> ${c.dateBadge}</div><div><strong>Starting Point:</strong> ${venueText}</div><div><strong>Coordinator:</strong> ${city.phoneDisplay}</div><div style="margin-top:4px;font-size:0.82rem;opacity:0.9;">jagadguruttamdiwas.com/en/</div>`;
+
+      document.getElementById("pQr").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&color=2C221E&bgcolor=FFFDF9&data=${encodeURIComponent(qrTarget)}`;
+      document.getElementById("pQrLabel").textContent = isHi ? "मैप व ग्रुप के लिए स्कैन करें" : "Scan for Maps & Updates";
+
+      document.getElementById("utmLinks").value =
+        `Print QR: ${qrTarget}\nMeta Ads: ${baseUrl}?utm_source=meta&utm_campaign=${city.slug}2027#rathyatra-${city.slug}\nWhatsApp Channel: ${CHANNEL_URL}`;
+
+      const m1 = isHi
+        ? `🙏 राधे राधे!\n\n१४ जनवरी १९५७ के ७० पावन वर्षों के उपलक्ष्य में *जगद्\u200Cगुरूत्तम दिवस २०२७* पर *${c.name}* में भव्य *रथ यात्रा एवं नगर संकीर्तन* का आयोजन किया जा रहा है।\n\n🗓️ समय: ${c.dateBadge}\n📍 आरंभ स्थल: ${venueText}\n📞 संपर्क: ${city.phoneDisplay}\n\nमैप, कैलेंडर रिमाइंडर व ग्रुप के लिए देखें:\n${cityLink}\n\nआधिकारिक व्हाट्सएप चैनल:\n${CHANNEL_URL}`
+        : `🙏 Radhey Radhey!\n\nCelebrating the historic *70th Anniversary of Jagadguruttam Diwas (14 Jan 1957–2027)*, you and your family are warmly invited to join the *${c.name} Rath Yatra & Nagar Sankirtan*.\n\n🗓️ When: ${c.dateBadge}\n📍 Starting Point: ${venueText}\n📞 Coordinator: ${city.phoneDisplay}\n\nMaps, Calendar Reminder & Details:\n${cityLink}\n\nFollow Official WhatsApp Channel:\n${CHANNEL_URL}`;
+
+      const m2 = isHi
+        ? `🌸 राधे राधे! *${c.name} रथ यात्रा* में अब कुछ ही दिन शेष हैं।\n\nआपसे विनम्र निवेदन है कि इस पावन *७०वें जगद्\u200Cगुरूत्तम दिवस* के नाम संकीर्तन में स्वयं सपरिवार पधारें और अपने ५ परिचित परिवारों को भी यह आमंत्रण अवश्य भेजें।\n\n📍 ${venueText} · ${c.dateBadge}\n🔗 ${cityLink}`
+        : `🌸 Radhey Radhey! Only a few days remain until the *70th Anniversary Jagadguruttam Diwas Rath Yatra in ${c.name}*!\n\nPlease join with family and warmly forward this invitation to 5 local families so we can walk together in joyful Naam Sankirtan.\n\n📍 ${venueText} · ${c.dateBadge}\n🔗 ${cityLink}`;
+
+      const m3 = isHi
+        ? `✨ कल है पावन *७०वाँ जगद्\u200Cगुरूत्तम दिवस*! ✨\n\n*${c.name}* में कल रथ यात्रा एवं नगर संकीर्तन:\n🗓️ ${c.dateBadge}\n📍 ${venueText}\n📞 ${city.phoneDisplay}\n\nसमय पर सपरिवार पधारें — मैप व विवरण:\n${cityLink}`
+        : `✨ Tomorrow is the *70th Anniversary of Jagadguruttam Diwas*! ✨\n\nJoin us in *${c.name}* for Rath Yatra & Nagar Sankirtan:\n🗓️ ${c.dateBadge}\n📍 ${venueText}\n📞 ${city.phoneDisplay}\n\nOpen Google Maps Directions:\n${cityLink}`;
+
+      [["msg1", "wa1", m1], ["msg2", "wa2", m2], ["msg3", "wa3", m3]].forEach(([id, waId, text]) => {
+        document.getElementById(id).value = text;
+        document.getElementById(waId).href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-copy]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-copy");
+      const val = document.getElementById(id).value;
+      navigator.clipboard.writeText(val).then(() => {
+        const st = document.getElementById(id + "-status");
+        st.textContent = "Copied!";
+        setTimeout(() => (st.textContent = ""), 2000);
+      });
+    });
+
+    init();
+  </script>
+</body>
+</html>

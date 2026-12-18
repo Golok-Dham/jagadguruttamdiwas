@@ -34,6 +34,25 @@ function renderPills(lang) {
   return lines.join("\n");
 }
 
+function toGCalUtc(isoStr) {
+  const d = new Date(isoStr);
+  return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function buildCalendarUrl(city, lang) {
+  const c = city[lang];
+  const title = lang === "hi" ? c.calendarTitle : city.en.schemaName;
+  const dates = `${toGCalUtc(city.startDateIso)}/${toGCalUtc(city.endDateIso)}`;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates,
+    location: c.calendarLocation || city.en.schemaLocation,
+    details: c.calendarDesc || c.shareText
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
 function renderCards(lang) {
   return cities
     .map((city) => {
@@ -41,16 +60,18 @@ function renderCards(lang) {
       const coordLabel = lang === "hi" ? "संपर्क:" : city.phoneDisplay.includes("/") ? "Coordinators:" : "Coordinator:";
       const joinLabel = lang === "hi" ? "व्हाट्सएप ग्रुप से जुड़ें" : "Join WhatsApp Group";
       const callLabel = lang === "hi" ? "कॉल करें" : c.maps.length > 1 ? "Call Coordinator" : "Call";
-      const shareLabel = lang === "hi" ? "व्हाट्सएप पर साझा करें →" : "Share on WhatsApp →";
+      const shareLabel = lang === "hi" ? "व्हाट्सएप साझा →" : "Share on WhatsApp →";
+      const calLabel = lang === "hi" ? "कैलेंडर में जोड़ें" : "Add to Calendar";
 
       const fallbackWaMsg =
         lang === "hi"
-          ? `राधे राधे! कृपया मुझे ${c.name} जगद्गुरूत्तम दिवस 2027 रथ यात्रा व्हाट्सएप ग्रुप में जोड़ें।`
+          ? `राधे राधे! कृपया मुझे ${c.name} जगद्‌गुरूत्तम दिवस 2027 रथ यात्रा व्हाट्सएप ग्रुप में जोड़ें।`
           : `Radhey Radhey! Please add me to the ${c.name} Jagadguruttam Diwas 2027 Rath Yatra WhatsApp group.`;
       const waHref = city.whatsappGroupUrl
         ? city.whatsappGroupUrl
         : `https://wa.me/91${city.phone}?text=${encodeURIComponent(fallbackWaMsg)}`;
       const shareHref = `https://wa.me/?text=${encodeURIComponent(c.shareText)}`;
+      const calHref = buildCalendarUrl(city, lang).replace(/&/g, "&amp;");
       const callClass = c.maps.length > 1 ? "jgd-btn jgd-btn--outline jgd-btn--sm jgd-btn--span-2" : "jgd-btn jgd-btn--outline jgd-btn--sm";
 
       const detailRows = c.details
@@ -96,7 +117,10 @@ ${detailRows}
 ${mapButtons}
               </div>
               <div class="jgd-city-card__footer" style="margin-top: 16px;">
-                <span>${c.footerNote}</span>
+                <a class="jgd-cal-link" target="_blank" rel="noopener" href="${calHref}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  ${calLabel}
+                </a>
                 <a class="jgd-share-link" target="_blank" rel="noopener" href="${shareHref}">${shareLabel}</a>
               </div>
             </div>
@@ -205,6 +229,9 @@ for (const { file, lang } of [
   html = replaceBlock(html, "CITIES:SCHEMA", renderEventSchema(lang));
   html = replaceBlock(html, "CITIES:PILLS", renderPills(lang));
   html = replaceBlock(html, "CITIES:CARDS", renderCards(lang));
+  if (lang === "hi") {
+    html = html.replace(/जगद्\u200cगु/g, "जगद्गु").replace(/जगद्गु/g, "जगद्\u200cगु");
+  }
   fs.writeFileSync(file, html, "utf8");
   console.log(`Synced ${cities.length} cities into ${path.relative(rootDir, file)}`);
 }
