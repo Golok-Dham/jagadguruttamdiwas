@@ -28,8 +28,8 @@
   --jgd-radius-lg: 20px;
   --jgd-font-serif: 'Cormorant Garamond', Georgia, serif;
   --jgd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --jgd-font-hi-serif: 'Noto Serif Devanagari', Georgia, serif;
-  --jgd-font-hi-sans: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --jgd-font-hi-serif: 'Tiro Devanagari Hindi', Georgia, serif;
+  --jgd-font-hi-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -242,20 +242,29 @@ body.jgd-body.jgd-lang-hi,
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
-  max-width: 260px;
+  min-height: 44px;
 }
 
-.jgd-2027 .jgd-brand__logo {
-  height: 28px;
-  max-height: 28px;
-  width: auto;
-  max-width: 260px;
-  object-fit: contain;
-  transition: opacity 0.2s ease;
+.jgd-2027 .jgd-brand__text {
+  font-family: var(--jgd-font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.1;
+  color: var(--jgd-ink);
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-.jgd-brand:hover .jgd-brand__logo {
-  opacity: 0.82;
+.jgd-2027.jgd-lang-hi .jgd-brand__text {
+  font-family: var(--jgd-font-hi-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.jgd-brand:hover .jgd-brand__text {
+  color: var(--jgd-saffron-hover);
 }
 
 .jgd-nav {
@@ -389,8 +398,18 @@ body.jgd-body.jgd-lang-hi,
 
 .jgd-lang-hi .jgd-hero__title {
   font-family: var(--jgd-font-hi-serif);
-  font-size: clamp(2.35rem, 4.4vw, 3.55rem);
+  font-size: clamp(2.55rem, 4.8vw, 3.85rem);
+  font-weight: 400;
   line-height: 1.24;
+}
+
+.jgd-lang-hi .jgd-section-title,
+.jgd-lang-hi .jgd-city-card__name,
+.jgd-lang-hi .jgd-video-title,
+.jgd-lang-hi .jgd-tv-card__heading,
+.jgd-lang-hi .jgd-channel-card__title,
+.jgd-lang-hi .jgd-footer__title {
+  font-weight: 400;
 }
 
 .jgd-hero__subtitle {
@@ -1310,14 +1329,14 @@ body.jgd-body.jgd-lang-hi,
     padding: 6px 12px;
   }
 
-  .jgd-2027 .jgd-brand {
-    max-width: 195px;
+  .jgd-2027 .jgd-brand__text {
+    font-size: 1.02rem;
+    letter-spacing: 0.055em;
   }
 
-  .jgd-2027 .jgd-brand__logo {
-    height: 22px;
-    max-height: 22px;
-    max-width: 195px;
+  .jgd-2027.jgd-lang-hi .jgd-brand__text {
+    font-size: 1.38rem;
+    letter-spacing: 0.01em;
   }
 
   .jgd-nav,
