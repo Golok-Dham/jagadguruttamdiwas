@@ -1019,8 +1019,8 @@ body.jgd-body.jgd-lang-hi,
   padding-top: 56px;
   border-top: 1px solid var(--jgd-border);
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 48px;
+  grid-template-columns: 1.22fr 0.88fr;
+  gap: 44px;
   align-items: center;
 }
 
