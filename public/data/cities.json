@@ -1,0 +1,232 @@
+[
+  {
+    "slug": "mhow",
+    "startDateIso": "2027-01-14T08:00:00+05:30",
+    "regionCode": "MP",
+    "phone": "9755191933",
+    "phoneDisplay": "+91 97551 91933",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Mhow, MP",
+      "name": "Mhow",
+      "state": "Madhya Pradesh",
+      "dateBadge": "14 Jan 2027",
+      "footerNote": "Two processions on 14 Jan",
+      "schemaName": "Jagadguruttam Diwas 2027 — 70th Anniversary Rath Yatra & Nagar Sankirtan (Mhow)",
+      "schemaLocation": "Telephone Nagar (Kishan Ganj) & Keshav Park (Umariya)",
+      "details": [
+        {
+          "icon": "clock",
+          "html": "<strong>Morning (8:00 AM):</strong> Telephone Nagar (Kishan Ganj)<br /><strong>Afternoon (3:00 PM):</strong> Keshav Park (Umariya)"
+        }
+      ],
+      "maps": [
+        { "label": "Map (8 AM)", "lat": 22.576115, "lng": 75.774109 },
+        { "label": "Map (3 PM)", "lat": 22.606956, "lng": 75.791965 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Mhow on 14 Jan 2027 (8 AM Telephone Nagar & 3 PM Keshav Park). Details: https://jagadguruttamdiwas.com/en/#rathyatra-mhow"
+    },
+    "hi": {
+      "pill": "महू, म.प्र.",
+      "name": "महू",
+      "state": "मध्य प्रदेश",
+      "dateBadge": "१४ जनवरी २०२७",
+      "footerNote": "१४ जनवरी को दो समय",
+      "details": [
+        {
+          "icon": "clock",
+          "html": "<strong>प्रातः 8:00 बजे:</strong> टेलीफोन नगर (किशन गंज)<br /><strong>दोपहर 3:00 बजे:</strong> केशव पार्क (उमरिया)"
+        }
+      ],
+      "maps": [
+        { "label": "मैप (प्रातः 8)", "lat": 22.576115, "lng": 75.774109 },
+        { "label": "मैप (दोपहर 3)", "lat": 22.606956, "lng": 75.791965 }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को महू में ७०वें जगद्गुरूत्तम दिवस रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mhow"
+    }
+  },
+  {
+    "slug": "mumbai",
+    "startDateIso": "2027-01-14T17:00:00+05:30",
+    "regionCode": "MH",
+    "phone": "9755191933",
+    "phoneDisplay": "+91 97551 91933",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Mumbai",
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "dateBadge": "14 Jan 2027 · 5:00 PM",
+      "footerNote": "Evening Rath Yatra & Sankirtan",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Mumbai)",
+      "schemaLocation": "Parleshwar Mandir, Vile Parle (East)",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Parleshwar Mandir, Vile Parle (East), Mumbai"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "lat": 19.10285, "lng": 72.844431 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Mumbai on 14 Jan 2027 at 5:00 PM from Parleshwar Mandir, Vile Parle (E). Details: https://jagadguruttamdiwas.com/en/#rathyatra-mumbai"
+    },
+    "hi": {
+      "pill": "मुंबई",
+      "name": "मुंबई",
+      "state": "महाराष्ट्र",
+      "dateBadge": "१४ जनवरी · सायं 5:00 बजे",
+      "footerNote": "सायं रथ यात्रा व नगर संकीर्तन",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> परलेश्वर मंदिर, विले पार्ले (पूर्व), मुंबई"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "lat": 19.10285, "lng": 72.844431 }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को मुंबई (परलेश्वर मंदिर, विले पार्ले पूर्व) रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mumbai"
+    }
+  },
+  {
+    "slug": "goa",
+    "startDateIso": "2027-01-14T16:00:00+05:30",
+    "regionCode": "GA",
+    "phone": "9822489997",
+    "phoneDisplay": "98224 89997 / 73784 12408",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Goa",
+      "name": "Goa",
+      "state": "Porvorim",
+      "dateBadge": "14 Jan 2027 · 4:00 PM",
+      "footerNote": "Rath Yatra + Evening Satsang",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Satsang (Goa)",
+      "schemaLocation": "Azad Bhavan, Pundalik Nagar, Porvorim",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Azad Bhavan, Pundalik Nagar, Porvorim, Goa"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>Evening Satsang:</strong> 7:00 PM – 8:30 PM at Azad Bhavan (after Rath Yatra)"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "lat": 15.517358, "lng": 73.830851 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra & Satsang in Goa on 14 Jan 2027 at 4:00 PM from Azad Bhavan, Porvorim. Details: https://jagadguruttamdiwas.com/en/#rathyatra-goa"
+    },
+    "hi": {
+      "pill": "गोवा",
+      "name": "गोवा",
+      "state": "पर्वरी (Porvorim)",
+      "dateBadge": "१४ जनवरी · सायं 4:00 बजे",
+      "footerNote": "रथ यात्रा एवं संध्या सत्संग",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> आज़ाद भवन, पुण्डलिक नगर, पर्वरी, गोवा"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>सत्संग:</strong> सायं 7:00 से 8:30 बजे तक (आज़ाद भवन में)"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "lat": 15.517358, "lng": 73.830851 }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को गोवा (आज़ाद भवन, पर्वरी) रथ यात्रा व सत्संग में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-goa"
+    }
+  },
+  {
+    "slug": "surat",
+    "startDateIso": "2027-01-15T16:30:00+05:30",
+    "regionCode": "GJ",
+    "phone": "9374712545",
+    "phoneDisplay": "+91 93747 12545",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Surat",
+      "name": "Surat",
+      "state": "Gujarat",
+      "dateBadge": "15 Jan 2027 · 4:30 PM",
+      "footerNote": "Rath Yatra & Nagar Sankirtan",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Surat)",
+      "schemaLocation": "Shreeji Arcade, Adajan",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Shreeji Arcade, Adajan, Surat"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "lat": 21.193515, "lng": 72.796232 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Surat on 15 Jan 2027 at 4:30 PM from Shreeji Arcade, Adajan. Details: https://jagadguruttamdiwas.com/en/#rathyatra-surat"
+    },
+    "hi": {
+      "pill": "सूरत",
+      "name": "सूरत",
+      "state": "गुजरात",
+      "dateBadge": "१५ जनवरी · सायं 4:30 बजे",
+      "footerNote": "रथ यात्रा एवं नगर संकीर्तन",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> श्रीजी आर्केड, अडाजन, सूरत"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "lat": 21.193515, "lng": 72.796232 }
+      ],
+      "shareText": "राधे राधे! १५ जनवरी २०२७ को सूरत (श्रीजी आर्केड, अडाजन) रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-surat"
+    }
+  },
+  {
+    "slug": "chalisgaon",
+    "startDateIso": "2027-01-14T09:00:00+05:30",
+    "regionCode": "MH",
+    "phone": "7030381026",
+    "phoneDisplay": "+91 70303 81026",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Chalisgaon",
+      "name": "Chalisgaon",
+      "state": "Maharashtra",
+      "dateBadge": "14 Jan 2027 · 9:00 AM",
+      "footerNote": "Morning Nagar Sankirtan",
+      "schemaName": "Jagadguruttam Diwas 2027 Nagar Sankirtan (Chalisgaon)",
+      "schemaLocation": "Hanuman Mandir, Hanuman Wadi, Station Road",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Hanuman Mandir, Hanuman Wadi, Station Road, Chalisgaon"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "lat": 20.462213, "lng": 75.00885 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Nagar Sankirtan in Chalisgaon on 14 Jan 2027 at 9:00 AM from Hanuman Mandir, Station Road. Details: https://jagadguruttamdiwas.com/en/#rathyatra-chalisgaon"
+    },
+    "hi": {
+      "pill": "चालीसगाँव",
+      "name": "चालीसगाँव",
+      "state": "महाराष्ट्र",
+      "dateBadge": "१४ जनवरी · प्रातः 9:00 बजे",
+      "footerNote": "प्रातःकालीन नगर संकीर्तन",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> हनुमान मंदिर, हनुमान वाडी, स्टेशन रोड, चालीसगाँव"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "lat": 20.462213, "lng": 75.00885 }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को चालीसगाँव (हनुमान मंदिर, स्टेशन रोड) नगर संकीर्तन में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-chalisgaon"
+    }
+  }
+]

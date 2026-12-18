@@ -1,0 +1,11 @@
+{
+  "name": "jagadguruttamdiwas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jagadguruttam Diwas — 70th Anniversary (14 January 2027) bilingual static website hosted on Cloudflare Workers Static Assets.",
+  "scripts": {
+    "sync:cities": "node scripts/sync-cities.mjs",
+    "dev": "npx --yes http-server public -p 8787 -a 127.0.0.1",
+    "deploy": "node scripts/sync-cities.mjs && cf deploy ./public"
+  }
+}

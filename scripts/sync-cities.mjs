@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/**
+ * Syncs public/data/cities.json into pre-rendered HTML & JSON-LD inside:
+ *   - public/index.html (Hindi)
+ *   - public/en/index.html (English)
+ *
+ * Run: npm run sync:cities
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const citiesPath = path.join(rootDir, "public", "data", "cities.json");
+const cities = JSON.parse(fs.readFileSync(citiesPath, "utf8"));
+
+const ICONS = {
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
+};
+
+function renderPills(lang) {
+  const allLabel = lang === "hi" ? `सभी शहर (${cities.length})` : `All Cities (${cities.length})`;
+  const lines = [
+    `          <button type="button" class="jgd-pill is-active" data-city="all" aria-pressed="true">${allLabel}</button>`
+  ];
+  for (const city of cities) {
+    lines.push(
+      `          <button type="button" class="jgd-pill" data-city="${city.slug}" aria-pressed="false">${city[lang].pill}</button>`
+    );
+  }
+  return lines.join("\n");
+}
+
+function renderCards(lang) {
+  return cities
+    .map((city) => {
+      const c = city[lang];
+      const coordLabel = lang === "hi" ? "संपर्क:" : city.phoneDisplay.includes("/") ? "Coordinators:" : "Coordinator:";
+      const joinLabel = lang === "hi" ? "व्हाट्सएप ग्रुप से जुड़ें" : "Join WhatsApp Group";
+      const callLabel = lang === "hi" ? "कॉल करें" : c.maps.length > 1 ? "Call Coordinator" : "Call";
+      const shareLabel = lang === "hi" ? "व्हाट्सएप पर साझा करें →" : "Share on WhatsApp →";
+
+      const fallbackWaMsg =
+        lang === "hi"
+          ? `राधे राधे! कृपया मुझे ${c.name} जगद्गुरूत्तम दिवस 2027 रथ यात्रा व्हाट्सएप ग्रुप में जोड़ें।`
+          : `Radhey Radhey! Please add me to the ${c.name} Jagadguruttam Diwas 2027 Rath Yatra WhatsApp group.`;
+      const waHref = city.whatsappGroupUrl
+        ? city.whatsappGroupUrl
+        : `https://wa.me/91${city.phone}?text=${encodeURIComponent(fallbackWaMsg)}`;
+      const shareHref = `https://wa.me/?text=${encodeURIComponent(c.shareText)}`;
+      const callClass = c.maps.length > 1 ? "jgd-btn jgd-btn--outline jgd-btn--sm jgd-btn--span-2" : "jgd-btn jgd-btn--outline jgd-btn--sm";
+
+      const detailRows = c.details
+        .map(
+          (d) => `                <div class="jgd-detail-row">
+                  ${ICONS[d.icon] || ICONS.pin}
+                  <div>${d.html}</div>
+                </div>`
+        )
+        .join("\n");
+
+      const mapButtons = c.maps
+        .map(
+          (m) =>
+            `                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.lat},${m.lng}" target="_blank" rel="noopener" class="jgd-btn jgd-btn--outline jgd-btn--sm">${m.label}</a>`
+        )
+        .join("\n");
+
+      return `          <!-- ${city.en.name} -->
+          <article id="rathyatra-${city.slug}" class="jgd-city-card" data-city="${city.slug}">
+            <div>
+              <div class="jgd-city-card__top">
+                <div>
+                  <h3 class="jgd-city-card__name">${c.name}</h3>
+                  <div class="jgd-city-card__state">${c.state}</div>
+                </div>
+                <span class="jgd-date-badge">${c.dateBadge}</span>
+              </div>
+
+              <div class="jgd-city-card__details" style="margin-top: 18px;">
+${detailRows}
+                <div class="jgd-detail-row">
+                  ${ICONS.phone}
+                  <div><strong>${coordLabel}</strong> ${city.phoneDisplay}</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="jgd-city-card__actions">
+                <a href="${waHref}" target="_blank" rel="noopener" class="jgd-btn jgd-btn--primary jgd-btn--sm">${joinLabel}</a>
+                <a href="tel:+91${city.phone}" class="${callClass}">${callLabel}</a>
+${mapButtons}
+              </div>
+              <div class="jgd-city-card__footer" style="margin-top: 16px;">
+                <span>${c.footerNote}</span>
+                <a class="jgd-share-link" target="_blank" rel="noopener" href="${shareHref}">${shareLabel}</a>
+              </div>
+            </div>
+          </article>`;
+    })
+    .join("\n\n");
+}
+
+function renderEventSchema(lang) {
+  const events = cities.map((city) => ({
+    "@type": "Event",
+    name: city.en.schemaName,
+    startDate: city.startDateIso,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    isAccessibleForFree: true,
+    url: `https://jagadguruttamdiwas.com/${lang === "en" ? "en/" : ""}#rathyatra-${city.slug}`,
+    location: {
+      "@type": "Place",
+      name: city.en.schemaLocation,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: city.en.name,
+        addressRegion: city.regionCode,
+        addressCountry: "IN"
+      }
+    }
+  }));
+
+  const faq =
+    lang === "hi"
+      ? {
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "जगद्गुरूत्तम दिवस 2027 कब मनाया जा रहा है?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "जगद्गुरूत्तम दिवस की 70वीं पावन वर्षगाँठ 14 जनवरी 2027 (मकर संक्रांति) को मनाई जा रही है। इसी दिन 14 जनवरी 1957 को काशी विद्वत्परिषत् ने जगद्गुरु श्री कृपालु जी महाराज को जगद्गुरूत्तम की उपाधि से विभूषित किया था।"
+              }
+            },
+            {
+              "@type": "Question",
+              name: "अपने शहर की रथ यात्रा एवं नगर संकीर्तन में कैसे सम्मिलित हों?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "रथ यात्रा 2027 अनुभाग में अपना शहर चुनें, समय व आरंभ स्थल देखें, संयोजक से संपर्क करें या आधिकारिक व्हाट्सएप चैनल को फॉलो करें। सहभागिता पूर्णतः निःशुल्क एवं सपरिवार खुली है।"
+              }
+            }
+          ]
+        }
+      : {
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "When is Jagadguruttam Diwas 2027 celebrated?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Jagadguruttam Diwas 2027 marks the 70th Anniversary and is celebrated on Thursday, 14 January 2027 (Makar Sankranti), commemorating 14 January 1957 when Kashi Vidwat Parishat honoured Jagadguru Shri Kripalu Ji Maharaj with the title of Jagadguruttam."
+              }
+            },
+            {
+              "@type": "Question",
+              name: "How can I join the Rath Yatra and Nagar Sankirtan in my city?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Select your city in the Rath Yatra 2027 section to view exact start timings, starting landmarks, and Google Maps directions, or follow our official WhatsApp Channel for live updates and newly added cities. Participation is free and open to families."
+              }
+            },
+            {
+              "@type": "Question",
+              name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's discourses on TV?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Daily divine discourses air on News India 18 (5:30–6:00 AM), News 24 (Mon–Fri, 5:55–6:20 AM), Bharat Samachar (6:50–7:20 AM), Sadhna TV (8:10–8:35 AM), and Sanskar TV (Mon–Sat, 8:30–9:00 PM IST)."
+              }
+            }
+          ]
+        };
+
+  return `  <script type="application/ld+json">\n${JSON.stringify(
+    { "@context": "https://schema.org", "@graph": [...events, faq] },
+    null,
+    2
+  )}\n  </script>`;
+}
+
+function replaceBlock(html, marker, replacement) {
+  const start = `<!-- ${marker}:START -->`;
+  const end = `<!-- ${marker}:END -->`;
+  const startIdx = html.indexOf(start);
+  const endIdx = html.indexOf(end);
+  if (startIdx === -1 || endIdx === -1) {
+    throw new Error(`Missing markers ${start} / ${end}`);
+  }
+  return html.slice(0, startIdx + start.length) + "\n" + replacement + "\n" + html.slice(endIdx);
+}
+
+for (const { file, lang } of [
+  { file: path.join(rootDir, "public", "index.html"), lang: "hi" },
+  { file: path.join(rootDir, "public", "en", "index.html"), lang: "en" }
+]) {
+  let html = fs.readFileSync(file, "utf8");
+  html = replaceBlock(html, "CITIES:SCHEMA", renderEventSchema(lang));
+  html = replaceBlock(html, "CITIES:PILLS", renderPills(lang));
+  html = replaceBlock(html, "CITIES:CARDS", renderCards(lang));
+  fs.writeFileSync(file, html, "utf8");
+  console.log(`Synced ${cities.length} cities into ${path.relative(rootDir, file)}`);
+}
