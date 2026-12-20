@@ -151,10 +151,29 @@
     });
   }
 
+  // 5. Persist Explicit Language Choice (1-year cookie for edge negotiation)
+  function initLanguagePreference() {
+    var langLinks = document.querySelectorAll('a[lang="hi"], a[lang="en"]');
+    Array.prototype.forEach.call(langLinks, function (link) {
+      link.addEventListener("click", function () {
+        var chosen = link.getAttribute("lang");
+        if (chosen === "hi" || chosen === "en") {
+          var secure = window.location.protocol === "https:" ? "; Secure" : "";
+          document.cookie =
+            "jgd_lang=" +
+            chosen +
+            "; Path=/; Max-Age=31536000; SameSite=Lax" +
+            secure;
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initCountdown();
     initCityHub();
     initVideoCards();
     initMobileMenu();
+    initLanguagePreference();
   });
 })();

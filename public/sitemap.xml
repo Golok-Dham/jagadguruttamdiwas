@@ -1,22 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jagadguruttamdiwas.com/</loc>
     <xhtml:link rel="alternate" hreflang="hi" href="https://jagadguruttamdiwas.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jagadguruttamdiwas.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jagadguruttamdiwas.com/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/hero-1957-clean.jpg</image:loc>
+      <image:title>14 जनवरी 1957 — काशी विद्वत्परिषत् द्वारा जगद्‌गुरु श्री कृपालु जी महाराज को जगद्‌गुरूत्तम सम्मान</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/portrait-1957-singhasan.jpg</image:loc>
+      <image:title>जगद्‌गुरूत्तम श्री कृपालु जी महाराज — 1957 सिंहासन ऐतिहासिक चित्र</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/five-jagadgurus-2027-hi.jpg</image:loc>
+      <image:title>विश्व इतिहास के पाँच मूल जगद्‌गुरु — सनातन वैदिक धर्म</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/guidance-maharajji-didi.jpg</image:loc>
+      <image:title>जगद्‌गुरूत्तम श्री कृपालु जी महाराज एवं सुश्री ब्रज परिकरी देवी जी</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://jagadguruttamdiwas.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="hi" href="https://jagadguruttamdiwas.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jagadguruttamdiwas.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jagadguruttamdiwas.com/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/hero-1957-clean.jpg</image:loc>
+      <image:title>14 January 1957 — Kashi Vidwat Parishat honours Jagadguru Shri Kripalu Ji Maharaj as Jagadguruttam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/portrait-1957-singhasan.jpg</image:loc>
+      <image:title>Historic 1957 archival portrait of Jagadguruttam Shri Kripalu Ji Maharaj on Singhasan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/five-jagadgurus-2027.jpg</image:loc>
+      <image:title>The Five Original Jagadgurus in World History — Eternal Vedic Dharma</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jagadguruttamdiwas.com/assets/guidance-maharajji-didi.jpg</image:loc>
+      <image:title>Jagadguruttam Shri Kripalu Ji Maharaj with Sushri Braj Parikari Devi Ji</image:title>
+    </image:image>
   </url>
 </urlset>

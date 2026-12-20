@@ -130,81 +130,151 @@ ${mapButtons}
 }
 
 function renderEventSchema(lang) {
-  const events = cities.map((city) => ({
-    "@type": "Event",
-    name: city.en.schemaName,
-    startDate: city.startDateIso,
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
-    isAccessibleForFree: true,
-    url: `https://jagadguruttamdiwas.com/${lang === "en" ? "en/" : ""}#rathyatra-${city.slug}`,
-    location: {
-      "@type": "Place",
-      name: city.en.schemaLocation,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: city.en.name,
-        addressRegion: city.regionCode,
-        addressCountry: "IN"
-      }
-    }
-  }));
+  const isHi = lang === "hi";
+  const ogImage = isHi
+    ? "https://jagadguruttamdiwas.com/assets/og-card-hi.png"
+    : "https://jagadguruttamdiwas.com/assets/og-card-en.png";
 
-  const faq =
-    lang === "hi"
-      ? {
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "जगद्गुरूत्तम दिवस 2027 कब मनाया जा रहा है?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "जगद्गुरूत्तम दिवस की 70वीं पावन वर्षगाँठ 14 जनवरी 2027 (मकर संक्रांति) को मनाई जा रही है। इसी दिन 14 जनवरी 1957 को काशी विद्वत्परिषत् ने जगद्गुरु श्री कृपालु जी महाराज को जगद्गुरूत्तम की उपाधि से विभूषित किया था।"
-              }
-            },
-            {
-              "@type": "Question",
-              name: "अपने शहर की रथ यात्रा एवं नगर संकीर्तन में कैसे सम्मिलित हों?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "रथ यात्रा 2027 अनुभाग में अपना शहर चुनें, समय व आरंभ स्थल देखें, संयोजक से संपर्क करें या आधिकारिक व्हाट्सएप चैनल को फॉलो करें। सहभागिता पूर्णतः निःशुल्क एवं सपरिवार खुली है।"
-              }
-            }
-          ]
+  const organization = {
+    "@type": "Organization",
+    "@id": "https://jagadguruttamdiwas.com/#organization",
+    name: isHi ? "जगद्गुरूत्तम दिवस · गोलोकधाम" : "Jagadguruttam Diwas · Golokdham",
+    url: "https://jagadguruttamdiwas.com/",
+    logo: "https://jagadguruttamdiwas.com/assets/favicon.png",
+    sameAs: [
+      "https://golokdham.in/jagadguruttam/",
+      "https://whatsapp.com/channel/0029Vb6qRftEwEk1so2iYz0S",
+      "https://www.youtube.com/@JagadguruKripaluJiMaharaj",
+      "https://www.youtube.com/@JKPIndia"
+    ]
+  };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": "https://jagadguruttamdiwas.com/#website",
+    url: isHi ? "https://jagadguruttamdiwas.com/" : "https://jagadguruttamdiwas.com/en/",
+    name: isHi ? "जगद्गुरूत्तम दिवस" : "Jagadguruttam Diwas",
+    inLanguage: isHi ? "hi-IN" : "en-IN",
+    publisher: { "@id": "https://jagadguruttamdiwas.com/#organization" }
+  };
+
+  const person = {
+    "@type": "Person",
+    "@id": "https://jagadguruttamdiwas.com/#jagadguru-shri-kripalu-ji-maharaj",
+    name: isHi ? "जगद्गुरूत्तम श्री कृपालु जी महाराज" : "Jagadguru Shri Kripalu Ji Maharaj",
+    alternateName: [
+      "Jagadguruttam",
+      "Jagadguru Kripalu Maharaj",
+      "Shri Kripalu Ji Maharaj",
+      "जगद्गुरूत्तम श्री कृपालु महाप्रभु"
+    ],
+    description: isHi
+      ? "१४ जनवरी १९५७ को काशी विद्वत्परिषत् द्वारा 'जगद्गुरूत्तम' (विश्व के पाँचवें मूल जगद्गुरु) की उपाधि से विभूषित एवं निष्काम भक्ति के प्रवर्तक।"
+      : "Fifth original Jagadguru in world history, honoured with the title of Jagadguruttam by Kashi Vidwat Parishat on 14 January 1957 and propounder of selfless devotion to Shri Radha Krishna.",
+    image: "https://jagadguruttamdiwas.com/assets/portrait-1957-singhasan.jpg",
+    sameAs: [
+      "https://golokdham.in/jagadguruttam/",
+      "https://www.youtube.com/@JagadguruKripaluJiMaharaj"
+    ]
+  };
+
+  const events = cities.map((city) => {
+    const eventUrl = `https://jagadguruttamdiwas.com/${lang === "en" ? "en/" : ""}#rathyatra-${city.slug}`;
+    return {
+      "@type": "Event",
+      name: isHi ? city.hi.calendarTitle : city.en.schemaName,
+      description: isHi ? city.hi.calendarDesc : city.en.calendarDesc,
+      startDate: city.startDateIso,
+      endDate: city.endDateIso,
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      isAccessibleForFree: true,
+      inLanguage: isHi ? "hi-IN" : "en-IN",
+      image: [ogImage, "https://jagadguruttamdiwas.com/assets/rath-yatra-illustration.jpg"],
+      url: eventUrl,
+      organizer: { "@id": "https://jagadguruttamdiwas.com/#organization" },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: eventUrl
+      },
+      location: {
+        "@type": "Place",
+        name: city.en.schemaLocation,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: city.en.name,
+          addressRegion: city.regionCode,
+          addressCountry: "IN"
         }
-      : {
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "When is Jagadguruttam Diwas 2027 celebrated?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Jagadguruttam Diwas 2027 marks the 70th Anniversary and is celebrated on Thursday, 14 January 2027 (Makar Sankranti), commemorating 14 January 1957 when Kashi Vidwat Parishat honoured Jagadguru Shri Kripalu Ji Maharaj with the title of Jagadguruttam."
-              }
-            },
-            {
-              "@type": "Question",
-              name: "How can I join the Rath Yatra and Nagar Sankirtan in my city?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Select your city in the Rath Yatra 2027 section to view exact start timings, starting landmarks, and Google Maps directions, or follow our official WhatsApp Channel for live updates and newly added cities. Participation is free and open to families."
-              }
-            },
-            {
-              "@type": "Question",
-              name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's discourses on TV and YouTube?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Daily divine discourses air on News 18 India (Daily 5:30–5:55 AM), News 24 (Daily 6:00–6:25 AM), Bharat Samachar (Daily 6:50–7:15 AM), Sadhna TV (Daily 8:15–8:40 AM), Sanskar TV (Mon–Sat 8:30–8:55 PM IST), and YouTube Live at @JagadguruKripaluJiMaharaj daily at 7:30 AM & 8:00 PM IST."
-              }
+      }
+    };
+  });
+
+  const faq = isHi
+    ? {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "जगद्गुरूत्तम दिवस 2027 कब मनाया जा रहा है?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "जगद्गुरूत्तम दिवस की 70वीं पावन वर्षगाँठ 14 जनवरी 2027 (मकर संक्रांति) को मनाई जा रही है। इसी दिन 14 जनवरी 1957 को काशी विद्वत्परिषत् ने जगद्गुरु श्री कृपालु जी महाराज को जगद्गुरूत्तम की उपाधि से विभूषित किया था।"
             }
-          ]
-        };
+          },
+          {
+            "@type": "Question",
+            name: "अपने शहर की रथ यात्रा एवं नगर संकीर्तन में कैसे सम्मिलित हों?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "रथ यात्रा 2027 अनुभाग में अपना शहर चुनें, समय व आरंभ स्थल देखें, संयोजक से संपर्क करें या आधिकारिक व्हाट्सएप चैनल को फॉलो करें। सहभागिता पूर्णतः निःशुल्क एवं सपरिवार खुली है।"
+            }
+          },
+          {
+            "@type": "Question",
+            name: "जगद्गुरूत्तम श्री कृपालु जी महाराज एवं सुश्री ब्रज परिकरी देवी जी के दैनिक प्रवचन टी.वी. पर कब आते हैं?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "श्री महाराज जी के दिव्य प्रवचन न्यूज़ 18 इंडिया (प्रातः 5:30–5:55), न्यूज़ 24 (प्रातः 6:00–6:25), भारत समाचार (प्रातः 6:50–7:15), साधना टीवी (प्रातः 8:15–8:40) व संस्कार टीवी (सोम–शनि सायं 8:30–8:55) पर तथा सुश्री ब्रज परिकरी देवी जी के प्रवचन संस्कार टीवी पर प्रतिदिन सायं 7:50–8:10 प्रसारित होते हैं।"
+            }
+          }
+        ]
+      }
+    : {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "When is Jagadguruttam Diwas 2027 celebrated?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Jagadguruttam Diwas 2027 marks the 70th Anniversary and is celebrated on Thursday, 14 January 2027 (Makar Sankranti), commemorating 14 January 1957 when Kashi Vidwat Parishat honoured Jagadguru Shri Kripalu Ji Maharaj with the title of Jagadguruttam."
+            }
+          },
+          {
+            "@type": "Question",
+            name: "How can I join the Rath Yatra and Nagar Sankirtan in my city?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Select your city in the Rath Yatra 2027 section to view exact start timings, starting landmarks, and Google Maps directions, or follow our official WhatsApp Channel for live updates and newly added cities. Participation is free and open to families."
+            }
+          },
+          {
+            "@type": "Question",
+            name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's and Sushri Braj Parikari Devi Ji's discourses on TV and YouTube?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Daily divine discourses by Shri Maharaj Ji air on News 18 India (Daily 5:30–5:55 AM), News 24 (Daily 6:00–6:25 AM), Bharat Samachar (Daily 6:50–7:15 AM), Sadhna TV (Daily 8:15–8:40 AM), Sanskar TV (Mon–Sat 8:30–8:55 PM IST), and YouTube Live at @JagadguruKripaluJiMaharaj daily at 7:30 AM & 8:00 PM IST. Sushri Braj Parikari Devi Ji's discourses air daily on Sanskar TV from 7:50 to 8:10 PM IST."
+            }
+          }
+        ]
+      };
 
   return `  <script type="application/ld+json">\n${JSON.stringify(
-    { "@context": "https://schema.org", "@graph": [...events, faq] },
+    { "@context": "https://schema.org", "@graph": [website, organization, person, ...events, faq] },
     null,
     2
   )}\n  </script>`;
