@@ -4,14 +4,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/assets/*
+  Cache-Control: public, max-age=604800
+
 /assets/styles.css
+  ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /assets/app.js
+  ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/assets/*
-  Cache-Control: public, max-age=604800
 
 /data/*
   Cache-Control: public, max-age=300

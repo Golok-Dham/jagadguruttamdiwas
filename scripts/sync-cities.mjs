@@ -131,6 +131,7 @@ ${mapButtons}
 
 function renderEventSchema(lang) {
   const isHi = lang === "hi";
+  const pageUrl = isHi ? "https://jagadguruttamdiwas.com/" : "https://jagadguruttamdiwas.com/en/";
   const ogImage = isHi
     ? "https://jagadguruttamdiwas.com/assets/og-card-hi.png"
     : "https://jagadguruttamdiwas.com/assets/og-card-en.png";
@@ -152,10 +153,44 @@ function renderEventSchema(lang) {
   const website = {
     "@type": "WebSite",
     "@id": "https://jagadguruttamdiwas.com/#website",
-    url: isHi ? "https://jagadguruttamdiwas.com/" : "https://jagadguruttamdiwas.com/en/",
+    url: "https://jagadguruttamdiwas.com/",
     name: isHi ? "जगद्गुरूत्तम दिवस" : "Jagadguruttam Diwas",
-    inLanguage: isHi ? "hi-IN" : "en-IN",
+    alternateName: ["Jagadguruttam Divas", "Jagadguruttam Diwas 2027", "जगद्गुरूत्तम दिवस 2027"],
+    inLanguage: ["hi-IN", "en-IN"],
     publisher: { "@id": "https://jagadguruttamdiwas.com/#organization" }
+  };
+
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: isHi
+      ? "जगद्गुरूत्तम दिवस 2027 (14 जनवरी) – रथ यात्रा, 1957 इतिहास व टी.वी. समय"
+      : "Jagadguruttam Diwas 2027 (14 Jan) – Rath Yatra, 1957 History & TV Timings",
+    description: isHi
+      ? "14 जनवरी 2027 को जगद्गुरूत्तम श्री कृपालु जी महाराज के सम्मान में 70वाँ जगद्गुरूत्तम दिवस। महू, इंदौर, मुंबई, गोवा, सूरत व चालीसगाँव रथ यात्रा, 1957 काशी इतिहास व दैनिक प्रवचन टी.वी. समय जानें।"
+      : "Celebrate the 70th Jagadguruttam Diwas (14 January 2027) honouring Jagadguru Shri Kripalu Ji Maharaj. Join 2027 Rath Yatra in Mhow, Indore, Mumbai, Goa, Surat & Chalisgaon, read the 1957 Kashi history & check daily TV timings.",
+    inLanguage: isHi ? "hi-IN" : "en-IN",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-20",
+    isPartOf: { "@id": "https://jagadguruttamdiwas.com/#website" },
+    about: { "@id": "https://jagadguruttamdiwas.com/#jagadguru-shri-kripalu-ji-maharaj" },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: "https://jagadguruttamdiwas.com/assets/hero-1957-clean.jpg"
+    }
+  };
+
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: isHi
+      ? [
+          { "@type": "ListItem", position: 1, name: "जगद्गुरूत्तम दिवस 2027", item: "https://jagadguruttamdiwas.com/" }
+        ]
+      : [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://jagadguruttamdiwas.com/" },
+          { "@type": "ListItem", position: 2, name: "Jagadguruttam Diwas 2027 (English)", item: "https://jagadguruttamdiwas.com/en/" }
+        ]
   };
 
   const person = {
@@ -165,7 +200,9 @@ function renderEventSchema(lang) {
     alternateName: [
       "Jagadguruttam",
       "Jagadguru Kripalu Maharaj",
+      "Jagadguru Shri Kripaluji Maharaj",
       "Shri Kripalu Ji Maharaj",
+      "Kripalu Ji Maharaj",
       "जगद्गुरूत्तम श्री कृपालु महाप्रभु"
     ],
     description: isHi
@@ -213,32 +250,95 @@ function renderEventSchema(lang) {
     };
   });
 
+  const videoCatalog = [
+    {
+      id: "mJdcpRad_AE",
+      hiName: "कैसे जगद्गुरूत्तम श्री कृपालु जी महाराज ने की जीवों पर कृपा?",
+      hiDesc: "कैसे बने जगद्गुरु श्री कृपालु जी महाराज संसार के पाँचवें मूल जगद्गुरु और क्या है उनकी उपाधि का माहात्म्य?",
+      enName: "Innumerable Graces of Jagadguruttam Shri Kripalu Ji Maharaj",
+      enDesc: "How Shri Kripalu Ji Maharaj became the fifth original Jagadguru, the significance of the title, and how He personified it to bless countless souls."
+    },
+    {
+      id: "o8EwSusX13Q",
+      hiName: "विश्व को कैसे मिले जगद्गुरु?",
+      hiDesc: "श्री कृपालु जी महाराज जगद्गुरूत्तम कैसे बने? जगद्गुरूत्तम बनने की अलौकिक एवं प्रेरणादायी गाथा।",
+      enName: "A Brief Introduction to the Divine Life of Jagadguruttam",
+      enDesc: "An inspirational biography of the divine saga behind Shri Kripalu Ji Maharaj being honoured as Jagadguruttam."
+    },
+    {
+      id: "nfdzA24zM5o",
+      hiName: "सारे टेंशन की केवल एक जड़ और एक इलाज!",
+      hiDesc: "इस प्रवचन में जगद्गुरु श्री कृपालु जी महाराज समझा रहे हैं कि अपनी कामनाओं की दिशा बदलकर हम किस प्रकार सदा के लिए आनंद प्राप्त कर सकते हैं।",
+      enName: "One Root Cause and One Cure for All Tension",
+      enDesc: "Jagadguru Shri Kripalu Ji Maharaj explains how redirecting our desires frees us from sorrow and leads to eternal bliss."
+    },
+    {
+      id: "jcgLRx7LUwI",
+      hiName: "हांगकांग प्रवचन — जगद्गुरु श्री कृपालु जी महाराज",
+      hiDesc: "2007 के विश्व भ्रमण के दौरान हांगकांग में दिया गया भावविभोर करने वाला दिव्य प्रवचन।",
+      enName: "Hong Kong Speech — Jagadguru Shri Kripalu Ji Maharaj",
+      enDesc: "A moving lecture delivered in Hong Kong during His 2007 world tour out of boundless love for spiritual seekers."
+    },
+    {
+      id: "4XiDz2F-xHQ",
+      hiName: "भगवान् प्राप्ति का सबसे सरल मार्ग",
+      hiDesc: "सन् 2002 में जगन्नाथ पुरी में मुमुक्षु साधकों को दिया गया संक्षिप्त एवं सारगर्भित प्रवचन।",
+      enName: "The Shortest Path to God",
+      enDesc: "A concise master lecture given to sincere spiritual seekers in Jagannath Puri in 2002 (English subtitled)."
+    },
+    {
+      id: "3Ad4glom4vc",
+      hiName: "श्री कृष्ण इस संसार में क्यों अवतरित होते हैं?",
+      hiDesc: "इस जन्माष्टमी प्रवचन में जगद्गुरु श्री कृपालु जी महाराज भगवद्-अवतरण के गूढ़ शास्त्रीय रहस्य प्रकट करते हैं।",
+      enName: "Why Shri Krishna Appears in Our World?",
+      enDesc: "In this Janmashtami discourse, Jagadguru Shri Kripalu Ji Maharaj reveals the divine scriptural secrets behind the descension of God."
+    }
+  ];
+
+  const videos = videoCatalog.map((v) => ({
+    "@type": "VideoObject",
+    name: isHi ? v.hiName : v.enName,
+    description: isHi ? v.hiDesc : v.enDesc,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    publisher: { "@id": "https://jagadguruttamdiwas.com/#organization" }
+  }));
+
   const faq = isHi
     ? {
         "@type": "FAQPage",
         mainEntity: [
           {
             "@type": "Question",
-            name: "जगद्गुरूत्तम दिवस 2027 कब मनाया जा रहा है?",
+            name: "जगद्गुरूत्तम दिवस २०२७ कब मनाया जा रहा है?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "जगद्गुरूत्तम दिवस की 70वीं पावन वर्षगाँठ 14 जनवरी 2027 (मकर संक्रांति) को मनाई जा रही है। इसी दिन 14 जनवरी 1957 को काशी विद्वत्परिषत् ने जगद्गुरु श्री कृपालु जी महाराज को जगद्गुरूत्तम की उपाधि से विभूषित किया था।"
+              text: "जगद्गुरूत्तम दिवस की ऐतिहासिक ७०वीं वर्षगाँठ १४ जनवरी २०२७ (मकर संक्रांति) को मनाई जा रही है — इसी पावन दिन १४ जनवरी १९५७ को काशी विद्वत्परिषत् ने जगद्गुरु श्री कृपालु जी महाराज को “जगद्गुरूत्तम” की उपाधि से अलंकृत किया था।"
             }
           },
           {
             "@type": "Question",
-            name: "अपने शहर की रथ यात्रा एवं नगर संकीर्तन में कैसे सम्मिलित हों?",
+            name: "विश्व इतिहास के पाँच मूल जगद्गुरु कौन हैं?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "रथ यात्रा 2027 अनुभाग में अपना शहर चुनें, समय व आरंभ स्थल देखें, संयोजक से संपर्क करें या आधिकारिक व्हाट्सएप चैनल को फॉलो करें। सहभागिता पूर्णतः निःशुल्क एवं सपरिवार खुली है।"
+              text: "विश्व इतिहास के पाँच मूल जगद्गुरु हैं — जगद्गुरु श्री शंकराचार्य, जगद्गुरु श्री निम्बार्काचार्य, जगद्गुरु श्री रामानुजाचार्य, जगद्गुरु श्री माध्वाचार्य एवं पाँचवें मूल जगद्गुरु — जगद्गुरूत्तम श्री कृपालु जी महाराज, जिन्होंने १४ जनवरी १९५७ को काशी विद्वत्परिषत् के समक्ष सभी दार्शनिक सिद्धांतों का अद्वितीय समन्वय प्रस्तुत किया।"
             }
           },
           {
             "@type": "Question",
-            name: "जगद्गुरूत्तम श्री कृपालु जी महाराज एवं सुश्री ब्रज परिकरी देवी जी के दैनिक प्रवचन टी.वी. पर कब आते हैं?",
+            name: "क्या रथ यात्रा में सम्मिलित होने के लिए किसी पंजीकरण या शुल्क की आवश्यकता है?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "श्री महाराज जी के दिव्य प्रवचन न्यूज़ 18 इंडिया (प्रातः 5:30–5:55), न्यूज़ 24 (प्रातः 6:00–6:25), भारत समाचार (प्रातः 6:50–7:15), साधना टीवी (प्रातः 8:15–8:40) व संस्कार टीवी (सोम–शनि सायं 8:30–8:55) पर तथा सुश्री ब्रज परिकरी देवी जी के प्रवचन संस्कार टीवी पर प्रतिदिन सायं 7:50–8:10 प्रसारित होते हैं।"
+              text: "नहीं — रथ यात्रा एवं नगर संकीर्तन में सहभागिता पूर्णतः निःशुल्क है और आप परिवार व मित्रों के साथ सीधे पधार सकते हैं। मार्ग व समय की अद्यतन सूचना के लिए अपने शहर के संयोजक से संपर्क करें अथवा हमारे आधिकारिक व्हाट्सएप चैनल को फॉलो करें।"
+            }
+          },
+          {
+            "@type": "Question",
+            name: "यदि मेरे शहर की जानकारी अभी सूची में नहीं है तो क्या करें?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "जैसे-जैसे स्थानीय सत्संग केंद्र २०२७ के मार्ग व समय सुनिश्चित कर रहे हैं, नए शहर यहाँ जोड़े जा रहे हैं। तुरंत सूचना पाने के लिए हमारे आधिकारिक व्हाट्सएप चैनल से जुड़ें।"
             }
           }
         ]
@@ -251,30 +351,38 @@ function renderEventSchema(lang) {
             name: "When is Jagadguruttam Diwas 2027 celebrated?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Jagadguruttam Diwas 2027 marks the 70th Anniversary and is celebrated on Thursday, 14 January 2027 (Makar Sankranti), commemorating 14 January 1957 when Kashi Vidwat Parishat honoured Jagadguru Shri Kripalu Ji Maharaj with the title of Jagadguruttam."
+              text: "Jagadguruttam Diwas 2027 marks the historic 70th Anniversary and is celebrated on 14 January 2027 (Makar Sankranti), commemorating 14 January 1957 when Kashi Vidwat Parishat honoured Jagadguru Shri Kripalu Ji Maharaj as the fifth original Jagadguru and Jagadguruttam."
             }
           },
           {
             "@type": "Question",
-            name: "How can I join the Rath Yatra and Nagar Sankirtan in my city?",
+            name: "Who are the Five Original Jagadgurus in world history?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Select your city in the Rath Yatra 2027 section to view exact start timings, starting landmarks, and Google Maps directions, or follow our official WhatsApp Channel for live updates and newly added cities. Participation is free and open to families."
+              text: "The Five Original Jagadgurus in world history are Jagadguru Shri Shankaracharya, Jagadguru Shri Nimbarkacharya, Jagadguru Shri Ramanujacharya, Jagadguru Shri Madhvacharya, and the fifth original Jagadguru — Jagadguruttam Shri Kripalu Ji Maharaj, who reconciled all Vedic philosophies before 500 scholars of Kashi Vidwat Parishat on 14 January 1957."
             }
           },
           {
             "@type": "Question",
-            name: "Where can I watch Jagadguru Shri Kripalu Ji Maharaj's and Sushri Braj Parikari Devi Ji's discourses on TV and YouTube?",
+            name: "Is there any fee or registration required to join a Rath Yatra?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Daily divine discourses by Shri Maharaj Ji air on News 18 India (Daily 5:30–5:55 AM), News 24 (Daily 6:00–6:25 AM), Bharat Samachar (Daily 6:50–7:15 AM), Sadhna TV (Daily 8:15–8:40 AM), Sanskar TV (Mon–Sat 8:30–8:55 PM IST), and YouTube Live at @JagadguruKripaluJiMaharaj daily at 7:30 AM & 8:00 PM IST. Sushri Braj Parikari Devi Ji's discourses air daily on Sanskar TV from 7:50 to 8:10 PM IST."
+              text: "No — participation in the Rath Yatra and Nagar Sankirtan is completely free and open to everyone with family and friends. Simply tap Join WhatsApp Group or call your city coordinator for route updates, or follow our Official WhatsApp Channel."
+            }
+          },
+          {
+            "@type": "Question",
+            name: "What if my city is not listed yet for 2027?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "We are updating venues and timings as local satsang chapters confirm their 2027 routes. Follow our Official WhatsApp Channel to be notified immediately when new cities are announced."
             }
           }
         ]
       };
 
   return `  <script type="application/ld+json">\n${JSON.stringify(
-    { "@context": "https://schema.org", "@graph": [website, organization, person, ...events, faq] },
+    { "@context": "https://schema.org", "@graph": [website, webpage, breadcrumbs, organization, person, ...events, ...videos, faq] },
     null,
     2
   )}\n  </script>`;
