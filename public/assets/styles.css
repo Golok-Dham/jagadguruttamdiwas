@@ -422,24 +422,32 @@ body.jgd-body.jgd-lang-hi,
   background: var(--jgd-surface);
   border: 1px solid var(--jgd-border);
   border-radius: var(--jgd-radius-md);
-  padding: 12px 10px;
+  padding: 14px 10px;
   margin-bottom: 30px;
   box-shadow: var(--jgd-shadow-sm);
 }
 
+.jgd-lang-hi .jgd-countdown {
+  padding: 16px 10px 14px;
+}
+
 .jgd-countdown__item {
-  min-width: 72px;
+  min-width: 76px;
   padding: 2px 14px;
   text-align: center;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .jgd-countdown__item + .jgd-countdown__item::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 18%;
-  bottom: 18%;
+  top: 16%;
+  bottom: 16%;
   width: 1px;
   background: var(--jgd-gold-soft);
 }
@@ -449,12 +457,16 @@ body.jgd-body.jgd-lang-hi,
   font-family: var(--jgd-font-serif);
   font-size: 1.95rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--jgd-ink);
 }
 
 .jgd-lang-hi .jgd-countdown__num {
   font-family: var(--jgd-font-hi-serif);
+  font-size: 1.85rem;
+  line-height: 0.92;
+  padding-top: 2px;
 }
 
 .jgd-countdown__label {
@@ -463,14 +475,17 @@ body.jgd-body.jgd-lang-hi,
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  line-height: 1.2;
   color: var(--jgd-muted);
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .jgd-lang-hi .jgd-countdown__label {
   letter-spacing: 0.02em;
   text-transform: none;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  margin-top: 4px;
 }
 
 .jgd-countdown__live {
