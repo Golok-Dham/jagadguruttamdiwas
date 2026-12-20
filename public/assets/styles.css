@@ -907,6 +907,74 @@ body.jgd-body.jgd-lang-hi,
   flex-shrink: 0;
 }
 
+/* Humble Guidance Tribute Card (#rathyatra closing note) */
+.jgd-guidance-card {
+  margin-top: 28px;
+  background: var(--jgd-surface);
+  border: 1px solid var(--jgd-border);
+  border-radius: var(--jgd-radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--jgd-shadow-sm);
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.jgd-guidance-card__media {
+  margin: 0;
+  background: var(--jgd-canvas);
+  border: 1px solid var(--jgd-border);
+  border-radius: var(--jgd-radius-md);
+  padding: 8px;
+}
+
+.jgd-guidance-card__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(var(--jgd-radius-md) - 4px);
+}
+
+.jgd-guidance-card__title {
+  font-family: var(--jgd-font-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--jgd-ink);
+  margin: 20px 0 12px;
+}
+
+.jgd-lang-hi .jgd-guidance-card__title {
+  font-family: var(--jgd-font-hi-serif);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  line-height: 1.42;
+  margin: 24px 0 14px;
+}
+
+.jgd-guidance-card__body {
+  margin: 0 0 18px;
+  font-size: 0.96rem;
+  color: var(--jgd-ink-soft);
+  line-height: 1.78;
+}
+
+.jgd-guidance-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--jgd-saffron);
+  min-height: 36px;
+  transition: color 0.2s ease;
+}
+
+.jgd-guidance-card__link:hover {
+  color: var(--jgd-saffron-hover);
+  text-decoration: underline;
+}
+
 /* Compact Devotional FAQ (SEO + Voice Search) */
 .jgd-faq-list {
   max-width: 820px;
@@ -1601,6 +1669,19 @@ body.jgd-body.jgd-lang-hi,
   .jgd-channel-card__cta {
     width: 100%;
     min-height: 46px;
+  }
+
+  .jgd-guidance-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 20px;
+    margin-top: 22px;
+  }
+
+  .jgd-guidance-card__media {
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 6px;
   }
 
   .jgd-faq-item summary {
