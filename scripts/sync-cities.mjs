@@ -57,8 +57,16 @@ function renderCards(lang) {
   return cities
     .map((city) => {
       const c = city[lang];
+      const hasPhone = Boolean(city.phone && city.phone.trim());
       const coordLabel = lang === "hi" ? "संपर्क:" : city.phoneDisplay.includes("/") ? "Coordinators:" : "Coordinator:";
-      const joinLabel = lang === "hi" ? "व्हाट्सएप ग्रुप से जुड़ें" : "Join WhatsApp Group";
+      const joinLabel =
+        city.whatsappGroupUrl || hasPhone
+          ? lang === "hi"
+            ? "व्हाट्सएप ग्रुप से जुड़ें"
+            : "Join WhatsApp Group"
+          : lang === "hi"
+            ? "व्हाट्सएप चैनल से जुड़ें"
+            : "Follow WhatsApp Channel";
       const callLabel = lang === "hi" ? "कॉल करें" : c.maps.length > 1 ? "Call Coordinator" : "Call";
       const shareLabel = lang === "hi" ? "व्हाट्सएप साझा →" : "Share on WhatsApp →";
       const calLabel = lang === "hi" ? "कैलेंडर में जोड़ें" : "Add to Calendar";
@@ -69,7 +77,9 @@ function renderCards(lang) {
           : `Radhey Radhey! Please add me to the ${c.name} Jagadguruttam Diwas 2027 Rath Yatra WhatsApp group.`;
       const waHref = city.whatsappGroupUrl
         ? city.whatsappGroupUrl
-        : `https://wa.me/91${city.phone}?text=${encodeURIComponent(fallbackWaMsg)}`;
+        : hasPhone
+          ? `https://wa.me/91${city.phone}?text=${encodeURIComponent(fallbackWaMsg)}`
+          : "https://whatsapp.com/channel/0029Vb6qRftEwEk1so2iYz0S";
       const shareHref = `https://wa.me/?text=${encodeURIComponent(c.shareText)}`;
       const calHref = buildCalendarUrl(city, lang).replace(/&/g, "&amp;");
       const callClass = c.maps.length > 1 ? "jgd-btn jgd-btn--outline jgd-btn--sm jgd-btn--span-2" : "jgd-btn jgd-btn--outline jgd-btn--sm";
@@ -83,11 +93,26 @@ function renderCards(lang) {
         )
         .join("\n");
 
+      const phoneRow = hasPhone
+        ? `\n                <div class="jgd-detail-row">
+                  ${ICONS.phone}
+                  <div><strong>${coordLabel}</strong> ${city.phoneDisplay}</div>
+                </div>`
+        : "";
+
+      const callButton = hasPhone
+        ? `\n                <a href="tel:+91${city.phone}" class="${callClass}">${callLabel}</a>`
+        : "";
+
       const mapButtons = c.maps
-        .map(
-          (m) =>
-            `                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.lat},${m.lng}" target="_blank" rel="noopener" class="jgd-btn jgd-btn--outline jgd-btn--sm">${m.label}</a>`
-        )
+        .map((m) => {
+          const dest = m.query ? encodeURIComponent(m.query) : `${m.lat},${m.lng}`;
+          const mapClass =
+            !hasPhone && c.maps.length === 1
+              ? "jgd-btn jgd-btn--outline jgd-btn--sm jgd-btn--span-2"
+              : "jgd-btn jgd-btn--outline jgd-btn--sm";
+          return `                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${dest}" target="_blank" rel="noopener" class="${mapClass}">${m.label}</a>`;
+        })
         .join("\n");
 
       return `          <!-- ${city.en.name} -->
@@ -102,18 +127,13 @@ function renderCards(lang) {
               </div>
 
               <div class="jgd-city-card__details" style="margin-top: 18px;">
-${detailRows}
-                <div class="jgd-detail-row">
-                  ${ICONS.phone}
-                  <div><strong>${coordLabel}</strong> ${city.phoneDisplay}</div>
-                </div>
+${detailRows}${phoneRow}
               </div>
             </div>
 
             <div>
               <div class="jgd-city-card__actions">
-                <a href="${waHref}" target="_blank" rel="noopener" class="jgd-btn jgd-btn--primary jgd-btn--sm">${joinLabel}</a>
-                <a href="tel:+91${city.phone}" class="${callClass}">${callLabel}</a>
+                <a href="${waHref}" target="_blank" rel="noopener" class="jgd-btn jgd-btn--primary jgd-btn--sm">${joinLabel}</a>${callButton}
 ${mapButtons}
               </div>
               <div class="jgd-city-card__footer" style="margin-top: 16px;">

@@ -53,54 +53,180 @@
     }
   },
   {
+    "slug": "rau",
+    "startDateIso": "2027-01-14T08:30:00+05:30",
+    "endDateIso": "2027-01-14T11:30:00+05:30",
+    "regionCode": "MP",
+    "phone": "",
+    "phoneDisplay": "",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Rau (Indore)",
+      "name": "Rau (Near Indore)",
+      "state": "Madhya Pradesh",
+      "dateBadge": "14 Jan 2027 · 8:30 AM",
+      "footerNote": "Morning Rath Yatra & Sankirtan",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Rau, Indore)",
+      "schemaLocation": "Rau Railway Station, Rau, Indore",
+      "calendarLocation": "Rau Railway Station, Rau, Indore, Madhya Pradesh",
+      "calendarDesc": "70th Anniversary Jagadguruttam Diwas Rath Yatra & Nagar Sankirtan in Rau (near Indore) on 14 Jan 2027 starting at 8:30 AM from Rau Railway Station. Details: https://jagadguruttamdiwas.com/en/#rathyatra-rau",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Rau Railway Station, Rau (Near Indore), MP"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>Start Time:</strong> Morning 8:30 AM (14 January 2027)"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "lat": 22.6336, "lng": 75.8041 }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Rau (near Indore) on 14 Jan 2027 at 8:30 AM from Rau Railway Station. Details: https://jagadguruttamdiwas.com/en/#rathyatra-rau"
+    },
+    "hi": {
+      "pill": "राऊ (इंदौर)",
+      "name": "राऊ (इंदौर के पास)",
+      "state": "मध्य प्रदेश",
+      "dateBadge": "१४ जनवरी · प्रातः 8:30 बजे",
+      "footerNote": "प्रातःकालीन रथ यात्रा व संकीर्तन",
+      "venueShort": "राऊ रेलवे स्टेशन, राऊ (इंदौर)",
+      "calendarTitle": "जगद्‌गुरूत्तम दिवस 2027 रथ यात्रा — राऊ (इंदौर)",
+      "calendarLocation": "राऊ रेलवे स्टेशन, राऊ, इंदौर, मध्य प्रदेश",
+      "calendarDesc": "७०वीं जगद्‌गुरूत्तम दिवस रथ यात्रा एवं नगर संकीर्तन, राऊ (इंदौर)। १४ जनवरी २०२७, प्रातः 8:30 बजे से राऊ रेलवे स्टेशन। विवरण: https://jagadguruttamdiwas.com/#rathyatra-rau",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> राऊ रेलवे स्टेशन, राऊ (इंदौर के पास)"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>समय:</strong> प्रातः 8:30 बजे (१४ जनवरी २०२७)"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "lat": 22.6336, "lng": 75.8041 }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को प्रातः 8:30 बजे राऊ रेलवे स्टेशन (इंदौर) से ७०वें जगद्‌गुरूत्तम दिवस रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-rau"
+    }
+  },
+  {
     "slug": "mumbai",
-    "startDateIso": "2027-01-14T17:00:00+05:30",
-    "endDateIso": "2027-01-14T20:00:00+05:30",
+    "startDateIso": "2027-01-15T17:00:00+05:30",
+    "endDateIso": "2027-01-15T20:00:00+05:30",
     "regionCode": "MH",
     "phone": "9755191933",
     "phoneDisplay": "+91 97551 91933",
     "whatsappGroupUrl": "",
     "en": {
       "pill": "Mumbai",
-      "name": "Mumbai",
+      "name": "Mumbai (Dombivli East)",
       "state": "Maharashtra",
-      "dateBadge": "14 Jan 2027 · 5:00 PM",
+      "dateBadge": "15 Jan 2027 · 5:00 PM",
       "footerNote": "Evening Rath Yatra & Sankirtan",
-      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Mumbai)",
-      "schemaLocation": "Parleshwar Mandir, Vile Parle (East)",
-      "calendarLocation": "Parleshwar Mandir, Vile Parle (East), Mumbai, Maharashtra",
-      "calendarDesc": "70th Anniversary Jagadguruttam Diwas Rath Yatra & Nagar Sankirtan in Mumbai starting at 5:00 PM from Parleshwar Mandir, Vile Parle (East). Coordinator: +91 97551 91933. Details: https://jagadguruttamdiwas.com/en/#rathyatra-mumbai",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Mumbai — Dombivli East)",
+      "schemaLocation": "Shree Varad Siddhi Vinayak Seva Mandal Hall, Dombivli East",
+      "calendarLocation": "Shree Varad Siddhi Vinayak Seva Mandal Hall, Dombivli East, Thane, Maharashtra",
+      "calendarDesc": "70th Anniversary Jagadguruttam Diwas Rath Yatra & Nagar Sankirtan in Mumbai (Dombivli East) on 15 Jan 2027 starting at 5:00 PM from Shree Varad Siddhi Vinayak Seva Mandal Hall, Dombivli East. Details: https://jagadguruttamdiwas.com/en/#rathyatra-mumbai",
       "details": [
         {
           "icon": "pin",
-          "html": "<strong>Starting Point:</strong> Parleshwar Mandir, Vile Parle (East), Mumbai"
+          "html": "<strong>Starting Point:</strong> Shree Varad Siddhi Vinayak Seva Mandal Hall, Dombivli East"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>Date &amp; Time:</strong> 15 January 2027, Evening 5:00 PM"
         }
       ],
       "maps": [
-        { "label": "Directions", "lat": 19.10285, "lng": 72.844431 }
+        { "label": "Directions", "query": "Shree Varad Siddhi Vinayak Seva Mandal, Dombivli East, Maharashtra" }
       ],
-      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Mumbai on 14 Jan 2027 at 5:00 PM from Parleshwar Mandir, Vile Parle (E). Details: https://jagadguruttamdiwas.com/en/#rathyatra-mumbai"
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Mumbai (Dombivli East) on 15 Jan 2027 at 5:00 PM from Shree Varad Siddhi Vinayak Seva Mandal Hall. Details: https://jagadguruttamdiwas.com/en/#rathyatra-mumbai"
     },
     "hi": {
       "pill": "मुंबई",
-      "name": "मुंबई",
+      "name": "मुंबई (डोंबिवली पूर्व)",
       "state": "महाराष्ट्र",
-      "dateBadge": "१४ जनवरी · सायं 5:00 बजे",
+      "dateBadge": "१५ जनवरी · सायं 5:00 बजे",
       "footerNote": "सायं रथ यात्रा व नगर संकीर्तन",
-      "venueShort": "परलेश्वर मंदिर, विले पार्ले (पूर्व), मुंबई",
-      "calendarTitle": "जगद्‌गुरूत्तम दिवस 2027 रथ यात्रा — मुंबई",
-      "calendarLocation": "परलेश्वर मंदिर, विले पार्ले (पूर्व), मुंबई",
-      "calendarDesc": "७०वीं जगद्‌गुरूत्तम दिवस रथ यात्रा एवं नगर संकीर्तन, मुंबई। सायं 5:00 बजे से परलेश्वर मंदिर, विले पार्ले (पूर्व)। संपर्क: +91 97551 91933। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mumbai",
+      "venueShort": "श्री वरद सिद्धि विनायक सेवा मंडल हॉल, डोंबिवली पूर्व",
+      "calendarTitle": "जगद्‌गुरूत्तम दिवस 2027 रथ यात्रा — मुंबई (डोंबिवली पूर्व)",
+      "calendarLocation": "श्री वरद सिद्धि विनायक सेवा मंडल हॉल, डोंबिवली पूर्व, महाराष्ट्र",
+      "calendarDesc": "७०वीं जगद्‌गुरूत्तम दिवस रथ यात्रा एवं नगर संकीर्तन, मुंबई (डोंबिवली पूर्व)। १५ जनवरी २०२७, सायं 5:00 बजे से श्री वरद सिद्धि विनायक सेवा मंडल हॉल, डोंबिवली पूर्व। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mumbai",
       "details": [
         {
           "icon": "pin",
-          "html": "<strong>आरंभ स्थल:</strong> परलेश्वर मंदिर, विले पार्ले (पूर्व), मुंबई"
+          "html": "<strong>आरंभ स्थल:</strong> श्री वरद सिद्धि विनायक सेवा मंडल हॉल, डोंबिवली पूर्व"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>दिनांक व समय:</strong> १५ जनवरी २०२७, सायं 5:00 बजे"
         }
       ],
       "maps": [
-        { "label": "मैप देखें", "lat": 19.10285, "lng": 72.844431 }
+        { "label": "मैप देखें", "query": "Shree Varad Siddhi Vinayak Seva Mandal, Dombivli East, Maharashtra" }
       ],
-      "shareText": "राधे राधे! १४ जनवरी २०२७ को मुंबई (परलेश्वर मंदिर, विले पार्ले पूर्व) रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mumbai"
+      "shareText": "राधे राधे! १५ जनवरी २०२७ को सायं 5:00 बजे श्री वरद सिद्धि विनायक सेवा मंडल हॉल, डोंबिवली पूर्व (मुंबई) से ७०वें जगद्‌गुरूत्तम दिवस रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-mumbai"
+    }
+  },
+  {
+    "slug": "belagavi",
+    "startDateIso": "2027-01-14T15:00:00+05:30",
+    "endDateIso": "2027-01-14T18:00:00+05:30",
+    "regionCode": "KA",
+    "phone": "",
+    "phoneDisplay": "",
+    "whatsappGroupUrl": "",
+    "en": {
+      "pill": "Belagavi",
+      "name": "Belagavi",
+      "state": "Karnataka",
+      "dateBadge": "14 Jan 2027 · 3:00 PM",
+      "footerNote": "Afternoon Rath Yatra & Sankirtan",
+      "schemaName": "Jagadguruttam Diwas 2027 Rath Yatra & Nagar Sankirtan (Belagavi)",
+      "schemaLocation": "Gujarat Bhavan - Mangal Karyalaya, Shastri Nagar, Belagavi - 590001",
+      "calendarLocation": "Gujarat Bhavan - Mangal Karyalaya, Shastri Nagar, Belagavi, Karnataka 590001",
+      "calendarDesc": "70th Anniversary Jagadguruttam Diwas Rath Yatra & Nagar Sankirtan in Belagavi on 14 Jan 2027 starting at 3:00 PM from Gujarat Bhavan - Mangal Karyalaya, Shastri Nagar, Belagavi - 590001. Details: https://jagadguruttamdiwas.com/en/#rathyatra-belagavi",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>Starting Point:</strong> Gujarat Bhavan – Mangal Karyalaya, Shastri Nagar, Belagavi – 590001"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>Start Time:</strong> Afternoon 3:00 PM (14 January 2027)"
+        }
+      ],
+      "maps": [
+        { "label": "Directions", "query": "Gujarat Bhavan Mangal Karyalaya, Shastri Nagar, Belagavi, Karnataka 590001" }
+      ],
+      "shareText": "Radhey Radhey! Join the 70th Jagadguruttam Diwas Rath Yatra in Belagavi on 14 Jan 2027 at 3:00 PM from Gujarat Bhavan – Mangal Karyalaya, Shastri Nagar. Details: https://jagadguruttamdiwas.com/en/#rathyatra-belagavi"
+    },
+    "hi": {
+      "pill": "बेलगावी",
+      "name": "बेलगावी",
+      "state": "कर्नाटक",
+      "dateBadge": "१४ जनवरी · दोपहर 3:00 बजे",
+      "footerNote": "रथ यात्रा एवं नगर संकीर्तन",
+      "venueShort": "गुजरात भवन – मंगल कार्यालय, शास्त्री नगर, बेलगावी",
+      "calendarTitle": "जगद्‌गुरूत्तम दिवस 2027 रथ यात्रा — बेलगावी",
+      "calendarLocation": "गुजरात भवन – मंगल कार्यालय, शास्त्री नगर, बेलगावी, कर्नाटक 590001",
+      "calendarDesc": "७०वीं जगद्‌गुरूत्तम दिवस रथ यात्रा एवं नगर संकीर्तन, बेलगावी। १४ जनवरी २०२७, दोपहर 3:00 बजे से गुजरात भवन – मंगल कार्यालय, शास्त्री नगर, बेलगावी - 590001। विवरण: https://jagadguruttamdiwas.com/#rathyatra-belagavi",
+      "details": [
+        {
+          "icon": "pin",
+          "html": "<strong>आरंभ स्थल:</strong> गुजरात भवन – मंगल कार्यालय, शास्त्री नगर, बेलगावी – 590001"
+        },
+        {
+          "icon": "clock",
+          "html": "<strong>समय:</strong> दोपहर 3:00 बजे (१४ जनवरी २०२७)"
+        }
+      ],
+      "maps": [
+        { "label": "मैप देखें", "query": "Gujarat Bhavan Mangal Karyalaya, Shastri Nagar, Belagavi, Karnataka 590001" }
+      ],
+      "shareText": "राधे राधे! १४ जनवरी २०२७ को दोपहर 3:00 बजे गुजरात भवन – मंगल कार्यालय, शास्त्री नगर, बेलगावी से ७०वें जगद्‌गुरूत्तम दिवस रथ यात्रा में सपरिवार पधारें। विवरण: https://jagadguruttamdiwas.com/#rathyatra-belagavi"
     }
   },
   {
